@@ -1,0 +1,132 @@
+.home-screen {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #8B5FBF 0%, #4A2C5A 100%);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.circle-bg {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.press-me-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 2;
+  position: relative;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.press-me-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: scale(1.05);
+}
+
+/* Level Screen Styles */
+.level-screen {
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #8B5FBF 0%, #4A2C5A 100%);
+  display: flex;
+  flex-direction: column;
+  color: white;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+}
+
+.timer {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.level-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.hearts {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.level-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.level-press-btn {
+  background: white;
+  color: #333;
+  border: none;
+  padding: 1rem 3rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 200px;
+}
+
+.level-press-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.level-hint {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
