@@ -72,6 +72,7 @@
   background: linear-gradient(135deg, #8B5FBF 0%, #4A2C5A 100%);
   display: flex;
   flex-direction: column;
+  position: relative;
   color: white;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
@@ -81,6 +82,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 2rem;
+  z-index: 10;
 }
 
 .timer {
@@ -105,6 +107,7 @@
   align-items: center;
   justify-content: center;
   gap: 2rem;
+  padding-bottom: 80px; /* room for footer */
 }
 
 .level-press-btn {
@@ -125,8 +128,241 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.level-hint {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 0;
+.level2-correct {
+  background: white;
+  color: #e60000;
+  min-width: 260px;
 }
+
+.level2-wrong {
+  background: white;
+  color: #1b7a1b;
+  min-width: 260px;
+}
+
+.level3-correct {
+  background-color: #4caf50;
+  color: white;
+  min-width: 260px;
+}
+
+.level3-wrong {
+  background-color: #e60000;
+  color: white;
+  min-width: 260px;
+}
+
+.level4-buttons {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+}
+
+.level4-buttons button:nth-child(2) {
+  transform: translateY(50px);
+}
+
+.level4-correct,
+.level4-wrong {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  padding: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: pre-line;
+  min-width: unset;
+  min-height: unset;
+}
+
+.level4-correct {
+  background-color: #e60000;
+  color: white;
+}
+
+.level4-wrong {
+  background-color: #4caf50;
+  color: white;
+}
+
+.level5-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.level5-buttons .level-press-btn {
+  width: 260px;
+  max-width: 260px;
+}
+
+.level5-correct {
+  background-color: white;
+  color: #333;
+}
+
+.level5-wrong {
+  background-color: white;
+  color: #333;
+}
+
+.level5-highlight {
+  background-color: #4caf50;
+  color: white;
+}
+
+.level6-content {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.level6-watch {
+  position: relative;
+  width: 280px;
+  height: 240px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.level6-watch button {
+  font-size: 24px;
+  width: 80%;
+  position: absolute;
+  border-radius: 100px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border:none;
+  
+}
+
+.level6-btn1 {
+   bottom: 90%;
+  left: 40%;
+  padding: 8px 26px;
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(-20.708deg);
+  background: hsla(0, 0%, 96%, 1);
+  color: #333;
+  border-radius: 8px;
+}
+
+.level6-btn2 {
+   top: 30%;
+  left: 55%;
+  padding: 8px 16px;
+  border-radius: 100px;
+  background: #444;
+  color: white;
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(-30deg);
+}
+
+.level6-btn3 {
+  
+  top: 90%;
+  left: 45%;
+  transform-origin: center;
+  transform: translate(-50%, -50%) rotate(15deg);
+  color: #F5F5F5;
+  font-style: normal;
+  line-height: normal;
+  background: #4B9346;
+}
+
+.level-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.9);
+  z-index: 20;
+  font-weight: 600;
+}
+
+
+.game-over-screen {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2D1A4B;
+  position: relative;
+  overflow: hidden;
+  color: white;
+}
+
+.game-over-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/game-over-bones.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 400px;
+ 
+}
+
+.game-over-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 90%;
+}
+
+.game-over-content h1 {
+  font-size: 3.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.game-over-content p {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.game-over-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.game-over-btn {
+  font-size: 20px;
+  background: #FFD739;
+  border: none;
+  color: #333;
+  font-weight: 700;
+  padding: 20px 40px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.game-over-btn:hover {
+  transform: scale(1.05);
+}
+

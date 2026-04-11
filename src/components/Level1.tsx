@@ -2,36 +2,23 @@ import { useState, useEffect } from 'react'
 
 interface Level1Props {
   lives: number
-  setLives: (lives: number) => void
-  onGoHome: () => void
+  onGameOver: () => void
+  onLevelComplete: () => void
 }
 
-function Level1({ lives, setLives, onGoHome }: Level1Props) {
-  const [timeLeft, setTimeLeft] = useState(5)
+function Level1({ lives, onGameOver, onLevelComplete }: Level1Props) {
+  const [timeLeft] = useState(5)
 
   useEffect(() => {
-    if (timeLeft > 0) {
-      const timer = setTimeout(() => setTimeLeft(timeLeft - 1), 1000)
-      return () => clearTimeout(timer)
-    } else {
-      // Time's up - lose a life
-      if (lives > 1) {
-        setLives(lives - 1)
-        setTimeLeft(5) // Reset timer
-      } else {
-        // Game over
-        onGoHome()
-      }
-    }
-  }, [timeLeft, lives, setLives, onGoHome])
+    // Timer is currently paused for setup. Enable timer countdown later when ready.
+  }, [timeLeft, onGameOver])
 
   const formatTime = (seconds: number) => {
     return `00:0${seconds}`
   }
 
   const handleCorrectPress = () => {
-    // TODO: Go to next level
-    alert('Correct! Next level coming soon...')
+    onLevelComplete()
   }
 
   const renderHearts = () => {
